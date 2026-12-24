@@ -1,0 +1,534 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f1fb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #243b53;
+  padding: 16px;
+}
+
+.card-9-16 {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 9 / 16;
+  max-height: 92vh;
+  border-radius: 30px;
+  overflow: hidden;
+  background: linear-gradient(175deg, #f7fbff 0%, #e4f1fc 52%, #cfe5f9 100%);
+  box-shadow: 0 22px 55px rgba(72, 101, 129, 0.18);
+  user-select: none;
+  cursor: pointer;
+}
+
+/* Efek denyut lembut (soft bounce) saat boom — tidak kasar */
+.card-9-16.soft-pulse {
+  animation: softPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes softPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.014); }
+  100% { transform: scale(1); }
+}
+
+/* Kilatan cahaya lembut saat boom */
+.flash-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(174, 214, 241, 0.25) 60%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.flash-overlay.active {
+  animation: flashBurst 0.45s ease-out forwards;
+}
+
+@keyframes flashBurst {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Bingkai cahaya halus di pinggir kartu */
+.shimmer-border {
+  position: absolute;
+  inset: 6px;
+  border-radius: 25px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 24px rgba(135, 195, 245, 0.4);
+  pointer-events: none;
+  z-index: 4;
+  animation: glowEdge 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes glowEdge {
+  from { box-shadow: inset 0 0 14px rgba(135, 195, 245, 0.25); }
+  to { box-shadow: inset 0 0 30px rgba(92, 165, 230, 0.6); }
+}
+
+/* Untaian lampu Natal berkedip di atas */
+.fairy-lights {
+  position: absolute;
+  top: 24px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fairy-lights::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(110, 155, 195, 0.35);
+}
+
+.bulb {
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: twinkleBulb 1.4s ease-in-out infinite alternate;
+}
+
+.b1 { background: #7fb3d5; box-shadow: 0 0 8px #7fb3d5; animation-delay: 0s; }
+.b2 { background: #f7dc6f; box-shadow: 0 0 8px #f7dc6f; animation-delay: 0.3s; }
+.b3 { background: #f1948a; box-shadow: 0 0 8px #f1948a; animation-delay: 0.6s; }
+.b4 { background: #82e0aa; box-shadow: 0 0 8px #82e0aa; animation-delay: 0.9s; }
+.b5 { background: #85c1e9; box-shadow: 0 0 8px #85c1e9; animation-delay: 0.2s; }
+.b6 { background: #f8c471; box-shadow: 0 0 8px #f8c471; animation-delay: 0.5s; }
+.b7 { background: #d7bde2; box-shadow: 0 0 8px #d7bde2; animation-delay: 0.8s; }
+
+@keyframes twinkleBulb {
+  0% { opacity: 0.45; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Bukit salju lembut di bawah */
+.snow-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 95px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hill {
+  position: absolute;
+  bottom: -28px;
+  border-radius: 50%;
+}
+
+.hill-back {
+  width: 130%;
+  height: 95px;
+  left: -15%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hill-front {
+  width: 120%;
+  height: 75px;
+  right: -10%;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 -4px 16px rgba(140, 185, 225, 0.18);
+}
+
+/* Ornamen animasi di 4 sudut */
+.edge-decor {
+  position: absolute;
+  font-size: 24px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(72, 101, 129, 0.22));
+  animation: swayCorner 2.8s ease-in-out infinite alternate;
+}
+
+.edge-decor.top-left { top: 56px; left: 12px; }
+.edge-decor.top-right { top: 56px; right: 12px; animation-delay: 0.6s; }
+.edge-decor.bottom-left { bottom: 56px; left: 14px; animation-delay: 1.1s; }
+.edge-decor.bottom-right { bottom: 56px; right: 14px; animation-delay: 1.6s; }
+
+@keyframes swayCorner {
+  0% { transform: translateY(0) rotate(-7deg) scale(0.95); }
+  100% { transform: translateY(-6px) rotate(9deg) scale(1.08); }
+}
+
+/* Layer background gelembung & salju lembut */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  animation: floatBubble linear infinite;
+}
+
+.snow-dot {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  animation: fallSoft linear infinite;
+}
+
+.snow-emoji {
+  position: absolute;
+  top: -40px;
+  line-height: 1;
+  opacity: 0.8;
+  filter: drop-shadow(0 2px 6px rgba(140, 180, 215, 0.25));
+  animation: fallEmojiSoft linear infinite;
+}
+
+@keyframes floatBubble {
+  0% { transform: translateY(0) scale(0.95); opacity: 0; }
+  20% { opacity: 0.65; }
+  80% { opacity: 0.55; }
+  100% { transform: translateY(-115vh) scale(1.08); opacity: 0; }
+}
+
+@keyframes fallSoft {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.82; }
+  80% { opacity: 0.72; }
+  100% { transform: translateY(110vh) translateX(14px); opacity: 0; }
+}
+
+@keyframes fallEmojiSoft {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.78; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(112vh) translateX(-16px) rotate(120deg); opacity: 0; }
+}
+
+/* Layer partikel manik-manik "BOOM" */
+.boom-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+}
+
+.boom-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(93, 173, 226, 0.85);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: boomRing 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes boomRing {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(10.5); opacity: 0; }
+}
+
+.boom-confetti {
+  position: absolute;
+  pointer-events: none;
+  animation: confettiExplode 0.95s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes confettiExplode {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  70% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.boom-emoji {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(72, 101, 129, 0.25));
+  animation: emojiExplode 0.95s cubic-bezier(0.15, 0.88, 0.3, 1) forwards;
+}
+
+@keyframes emojiExplode {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  75% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* Progress bar atas */
+.progress-bar {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 14px 18px 8px;
+}
+
+.progress-segment {
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #5c9cd1;
+  transition: width 0.3s ease;
+}
+
+.progress-segment.active .progress-fill,
+.progress-segment.done .progress-fill {
+  width: 100%;
+}
+
+/* Baris kontrol atas */
+.top-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px 4px;
+  font-size: 11.5px;
+  color: #486581;
+  font-weight: 600;
+}
+
+.audio-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  color: #486581;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.audio-icon-btn:hover {
+  transform: scale(1.08);
+}
+
+.audio-icon-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* Kartu ucapan */
+.slides-wrap {
+  position: relative;
+  z-index: 3;
+  height: calc(100% - 118px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px 16px;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(98, 125, 152, 0.12);
+  animation: surprisePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  display: block;
+}
+
+/* Slide 2 khusus yang bisa di-scroll */
+.slide-scrollable {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 156, 209, 0.45) transparent;
+}
+
+.slide-scrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.slide-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(92, 156, 209, 0.45);
+  border-radius: 999px;
+}
+
+@keyframes surprisePop {
+  0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ornament {
+  font-size: 34px;
+  letter-spacing: 8px;
+  margin-bottom: 10px;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #5c9cd1;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.slide h1,
+.slide h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  color: #102a43;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.slide p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #334e68;
+  margin-bottom: 12px;
+}
+
+.scroll-cue {
+  display: inline-block;
+  margin: 4px 0 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(227, 242, 253, 0.9);
+  color: #2b547e;
+  font-size: 11px;
+  font-weight: 600;
+  animation: floatCue 1.8s ease-in-out infinite;
+}
+
+@keyframes floatCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* Galeri Foto Natal Polaroid di Slide 2 */
+.photo-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+  padding-bottom: 6px;
+}
+
+.polaroid-card {
+  background: #ffffff;
+  padding: 9px 9px 12px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(72, 101, 129, 0.14);
+  border: 1px solid rgba(225, 239, 251, 0.95);
+  transition: transform 0.25s ease;
+}
+
+.polaroid-card.tilt-left {
+  transform: rotate(-1.5deg);
+}
+
+.polaroid-card.tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.polaroid-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+.polaroid-card figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #486581;
+}
+
+/* Tombol CTA "Tekan ini" di bawah */
+.tap-cta-wrap {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 6;
+}
+
+.tap-cta {
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+  color: #1f4e78;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(92, 156, 209, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  animation: pulseCta 1.6s ease-in-out infinite;
+}
+
+.tap-cta:active {
+  transform: scale(0.94);
+}
+
+@keyframes pulseCta {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
